@@ -1,0 +1,34 @@
+rules:
+  - id: javascript-dynamic-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Dynamic eval can execute untrusted input. Prefer explicit parsing or a constrained dispatcher.
+    pattern: eval($INPUT)
+    metadata:
+      category: security
+      suggestion: Use JSON.parse for JSON data; never evaluate user-supplied code.
+  - id: javascript-html-sink
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Assigning dynamic HTML may introduce cross-site scripting. Check where the value originates.
+    pattern: $ELEMENT.innerHTML = $VALUE
+    metadata:
+      category: security
+      suggestion: Prefer textContent for plain text or a vetted HTML sanitizer.
+  - id: javascript-shell-exec
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Shell command execution needs careful input validation. Prefer an executable plus explicit argument list.
+    pattern-either:
+      - pattern: child_process.exec($CMD, ...)
+      - pattern: exec($CMD, ...)
+    metadata:
+      category: security
+  - id: python-disabled-tls
+    languages: [python]
+    severity: WARNING
+    message: TLS certificate verification is disabled.
+    pattern: requests.$METHOD(..., verify=False, ...)
+    metadata:
+      category: security
+      suggestion: Remove verify=False and configure a trusted CA certificate if needed.

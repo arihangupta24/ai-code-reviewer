@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+*.db-shm
+*.db-wal
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+.DS_Store
+backend/.venv/
+*.log
+test/reports/
+.ruff_cache/

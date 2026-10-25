@@ -1,0 +1,2 @@
+# Install inside Linux/Docker for Semgrep support.
+semgrep>=1.110,<2
