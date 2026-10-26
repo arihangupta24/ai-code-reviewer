@@ -15,3 +15,4 @@ backend/.venv/
 *.log
 test/reports/
 .ruff_cache/
+.ruff_cache/
