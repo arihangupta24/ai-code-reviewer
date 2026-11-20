@@ -188,3 +188,7 @@ On managed Windows systems that block SQLAlchemy's optional native extension, it
 $env:DISABLE_SQLALCHEMY_CEXT='1'
 .\backend\.venv\Scripts\python.exe -m pip install --force-reinstall --no-deps --no-binary=sqlalchemy sqlalchemy
 ```
+
+## Start Reviewlab with one click
+
+After the one-time Windows setup above, double-click **Start Reviewlab.cmd** in File Explorer. It starts both servers and opens http://localhost:5174/ when they respond. AI is disabled for this launch. Keep the two minimized server windows open while using Reviewlab. You can create a desktop shortcut to this file for quick access.
